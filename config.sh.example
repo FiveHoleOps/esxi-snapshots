@@ -1,0 +1,2 @@
+# --- Configuration ---
+NTFY_URL="https://ntfy.sh/your_topic_here"

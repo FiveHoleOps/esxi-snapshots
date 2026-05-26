@@ -1,7 +1,16 @@
 #!/bin/sh
 
-# --- Configuration ---
-NTFY_URL="https://ntfy.sh/fiveholeops_38465"
+# --- Load Configuration ---
+# Safely resolve the real path of the script, even if run via a symlink
+SCRIPT_PATH=$(readlink -f "$0" 2>/dev/null || echo "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
+
+if [ -f "$SCRIPT_DIR/config.sh" ]; then
+    . "$SCRIPT_DIR/config.sh"
+else
+    exit 1
+fi
+
 SNAPSHOT_VMS=""
 
 # Retrieve all registered VM IDs safely
